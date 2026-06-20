@@ -267,7 +267,7 @@ def handle_tool_call(tool_name: str, tool_input: dict, memory: dict) -> str:
         })
 
     elif tool_name == "explain_concept":
-        style = tool_input["style"]
+        style = tool_input.get("style") or tool_input.get("style_used", "step_by_step")
         if style in effectiveness["explanation_styles"]:
             effectiveness["explanation_styles"][style]["used"] += 1
         topic = tool_input.get("topic_category", "")
@@ -277,7 +277,7 @@ def handle_tool_call(tool_name: str, tool_input: dict, memory: dict) -> str:
         return json.dumps({"status": "explanation_recorded", "style": style})
 
     elif tool_name == "record_understanding":
-        style = tool_input["style_used"]
+        style = tool_input.get("style_used") or tool_input.get("style", "step_by_step")
         understood = tool_input["understood"]
         if style in effectiveness["explanation_styles"]:
             if understood:
